@@ -15,6 +15,7 @@ SyntaxError: Return statements are only valid inside functions
 - 把 `pingme-getcookie.js` 整体包进函数作用域，顶层 `return` 变为合法；
 - 增加 `$done` 只回调一次的守卫，避免 `finally` 与提前返回重复回调；
 - 补上 `capture=false` 时真正的提前返回（原版只调 `$done` 但会继续执行）；
+- 存储与通知改为直接检测 `$persistentStore` / `$notification`，不再依赖 `$httpClient` 是否存在；
 - 签到、解锁、清空三个脚本逻辑未改动。
 
 ## 在 Egern 里导入

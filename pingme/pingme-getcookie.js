@@ -20,20 +20,20 @@ const isLoon = typeof $loon !== "undefined" || typeof $httpClient !== "undefined
 const isQX = typeof $task !== "undefined";
 
 function readVal(key) {
-    if (isLoon) return $persistentStore.read(key);
-    if (isQX) return $prefs.valueForKey(key);
+    if (typeof $persistentStore !== 'undefined' && $persistentStore) return $persistentStore.read(key);
+    if (typeof $prefs !== 'undefined' && $prefs) return $prefs.valueForKey(key);
     return null;
 }
 
 function writeVal(val, key) {
-    if (isLoon) return $persistentStore.write(String(val), key);
-    if (isQX) return $prefs.setValueForKey(String(val), key);
+    if (typeof $persistentStore !== 'undefined' && $persistentStore) return $persistentStore.write(String(val), key);
+    if (typeof $prefs !== 'undefined' && $prefs) return $prefs.setValueForKey(String(val), key);
     return false;
 }
 
 function notify(title, subtitle, body) {
-    if (isLoon) $notification.post(String(title), String(subtitle), String(body));
-    if (isQX) $notify(String(title), String(subtitle), String(body));
+    if (typeof $notification !== 'undefined' && $notification && $notification.post) $notification.post(String(title), String(subtitle), String(body));
+    else if (typeof $notify !== 'undefined') $notify(String(title), String(subtitle), String(body));
 }
 
 // 5秒防抖：避免连续请求导致同一个账号瞬间连弹多次通知
