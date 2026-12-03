@@ -29,7 +29,7 @@ https://raw.githubusercontent.com/LAOFIII/egern-modules/main/pingme/pingme-auto.
 
 - 已生成、安装并信任 Egern 的根证书；
 - 已开启 MITM（模块会自动追加 `api.pingmeapp.net`）；
-- `policy` 参数填本机实际存在的策略组名（默认 `Proxy`）。
+- `policy` 参数默认 `DIRECT`（实测 `api.pingmeapp.net` 可直连）；如需走代理，改成你配置里实际存在的策略组名（如 `🚀 手动选择`、`♻️ 自动选择`）。
 
 ## 参数
 
@@ -39,7 +39,7 @@ https://raw.githubusercontent.com/LAOFIII/egern-modules/main/pingme/pingme-auto.
 | `settle_time` | `50 23 * * *` | 夜间兜底汇总时间 |
 | `task_arg` | `23:50` | 结算时间 / 指定邮箱 / `删除:邮箱` / `结算` |
 | `capture` | `true` | 是否抓取并保存账号凭据 |
-| `policy` | `Proxy` | `api.pingmeapp.net` 使用的策略组 |
+| `policy` | `DIRECT` | `api.pingmeapp.net` 使用的策略；可改成实际存在的代理组 |
 
 参数含义与示例沿用原模块的说明。
 
