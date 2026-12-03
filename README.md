@@ -38,6 +38,15 @@ https://raw.githubusercontent.com/LAOFIII/egern-modules/main/pingme/pingme-auto.
 - 已开启 MITM（模块会自动追加 `api.pingmeapp.net`）；
 - `policy` 参数默认 `DIRECT`（实测 `api.pingmeapp.net` 可直连）；如需走代理，改成你配置里实际存在的策略组名（如 `🚀 手动选择`、`♻️ 自动选择`）。
 
+## 触发签到 / 视频奖励
+
+签到和视频奖励都在同一个 `pingme-task.js` 里，不需要单独“看视频”：
+
+- **自动**：`cron_time`（默认 `50 */2 * * *`，每两小时第 50 分）运行任务脚本，每个账号签到一次并最多领取 5 次视频奖励；`settle_time`（默认 23:50）推送当日汇总。
+- **手动**：模块里的 `PingMe手动签到`（generic）可以在 Egern 的脚本列表里直接运行；也可以临时把 `cron_time` 改成 `*/5 * * * *`，等下一轮跑完再改回。
+- **单账号测试**：把 `task_arg` 设为 `23:50,你的邮箱`，运行后只跑该账号，并且必定推送结果通知。
+- **强制汇总**：把 `task_arg` 设为 `23:50,结算`。
+
 ## 参数
 
 | 参数 | 默认值 | 说明 |
