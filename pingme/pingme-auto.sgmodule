@@ -11,11 +11,11 @@
 DOMAIN-SUFFIX,api.pingmeapp.net,{{{policy}}}
 
 [Script]
-PingMe获取Cookie = type=http-request,pattern=^https:\/\/api\.pingmeapp\.net\/app\/(?:queryBalanceAndBonus|checkIn),script-path=https://raw.githubusercontent.com/LAOFIII/egern-modules/main/pingme/pingme-getcookie.js,argument="capture={{{capture}}}",requires-body=true,max-size=1048576,timeout=15,script-update-interval=86400
-PingMe解锁登录 = type=http-request,pattern=^https:\/\/api\.pingmeapp\.net\/app\/(?:log(?:in)?Out|sign[oO]ut|disconnect|exit|log?in|sign[iI]n|send(?:Code|_code|Sms)|register|signUp),script-path=https://raw.githubusercontent.com/LAOFIII/egern-modules/main/pingme/pingme-unlock.js,requires-body=true,max-size=1048576,timeout=20,script-update-interval=86400
-PingMe签到 = type=cron,cronexp="{{{cron_time}}}",script-path=https://raw.githubusercontent.com/LAOFIII/egern-modules/main/pingme/pingme-task.js,argument="{{{task_arg}}}",timeout=1000,wake-system=1,script-update-interval=86400
-PingMe夜间汇总 = type=cron,cronexp="{{{settle_time}}}",script-path=https://raw.githubusercontent.com/LAOFIII/egern-modules/main/pingme/pingme-task.js,argument="{{{task_arg}}}",timeout=1000,wake-system=1,script-update-interval=86400
-PingMe清空账号 = type=generic,script-path=https://raw.githubusercontent.com/LAOFIII/egern-modules/main/pingme/pingme-clean.js,timeout=10,script-update-interval=86400
+PingMe获取Cookie = type=http-request,pattern=^https:\/\/api\.pingmeapp\.net\/app\/(?:queryBalanceAndBonus|checkIn),script-path=https://cdn.jsdelivr.net/gh/LAOFIII/egern-modules@main/pingme/pingme-getcookie.js,argument="capture={{{capture}}}",requires-body=true,max-size=1048576,timeout=15,script-update-interval=86400
+PingMe解锁登录 = type=http-request,pattern=^https:\/\/api\.pingmeapp\.net\/app\/(?:log(?:in)?Out|sign[oO]ut|disconnect|exit|log?in|sign[iI]n|send(?:Code|_code|Sms)|register|signUp),script-path=https://cdn.jsdelivr.net/gh/LAOFIII/egern-modules@main/pingme/pingme-unlock.js,requires-body=true,max-size=1048576,timeout=20,script-update-interval=86400
+PingMe签到 = type=cron,cronexp="{{{cron_time}}}",script-path=https://cdn.jsdelivr.net/gh/LAOFIII/egern-modules@main/pingme/pingme-task.js,argument="{{{task_arg}}}",timeout=1000,wake-system=1,script-update-interval=86400
+PingMe夜间汇总 = type=cron,cronexp="{{{settle_time}}}",script-path=https://cdn.jsdelivr.net/gh/LAOFIII/egern-modules@main/pingme/pingme-task.js,argument="{{{task_arg}}}",timeout=1000,wake-system=1,script-update-interval=86400
+PingMe清空账号 = type=generic,script-path=https://cdn.jsdelivr.net/gh/LAOFIII/egern-modules@main/pingme/pingme-clean.js,timeout=10,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% api.pingmeapp.net

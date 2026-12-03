@@ -23,6 +23,12 @@ SyntaxError: Return statements are only valid inside functions
 Egern → 工具 → 模块 → `+` → 粘贴模块地址：
 
 ```
+https://cdn.jsdelivr.net/gh/LAOFIII/egern-modules@main/pingme/pingme-auto.sgmodule
+```
+
+备用地址（raw GitHub，缓存刷新可能稍慢）：
+
+```
 https://raw.githubusercontent.com/LAOFIII/egern-modules/main/pingme/pingme-auto.sgmodule
 ```
 
