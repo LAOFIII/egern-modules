@@ -93,3 +93,41 @@ https://raw.githubusercontent.com/LAOFIII/egern-modules/main/blockAds/blockAds.m
 ```
 
 上游更新后需要重新拉取并再次删除 B 站部分。
+
+---
+
+# 哔哩哔哩增强（Sparkle 兼容旧版）
+
+来源：[kokoryh/Sparkle](https://github.com/kokoryh/Sparkle) 的 `release/surge/module/bilibili.sgmodule`，固定在上游 commit [`28c47d9`](https://github.com/kokoryh/Sparkle/commit/28c47d9cd52dc77bb5227b6a051e106fb905fbde)（2026-12-08）。模块里的 7 个 Sparkle 脚本地址全部钉到该 commit，不跟随 `master`。
+
+## 为什么需要这个版本
+
+上游自 commit [`6d8f4eb`](https://github.com/kokoryh/Sparkle/commit/6d8f4eb)（2026-12-08）起移除了 HTTP trailer 的兼容处理，新版 protobuf 脚本改写 gRPC 响应后不再补 `grpc-status: 0`。客户端如果不支持读写 HTTP trailer，响应会被判为调用失败，B 站视频页表现为视频能播，但下方推荐和评论区骨架屏卡几秒才恢复（[上游 issue #16](https://github.com/kokoryh/Sparkle/issues/16)）。
+
+- Surge：需 4034 及以上；
+- Egern：需 2.22.0 及以上（2026-12-12 发布，更新说明为「支持读取和修改 HTTP trailer（$response.trailers、ctx.response.trailers），经脚本修改的 gRPC 响应不再被判为调用失败」）。
+
+本模块回滚到上游作者推荐的 `28c47d9`。旧脚本在 `response.trailers` 不存在时会补上 `grpc-status: 0`，因此不支持 trailer 的旧版 Egern 也能正常加载。新版客户端请直接使用上游原版模块；如果已升级到 Egern 2.22.0+ 仍卡顿，不要用本兼容版掩盖问题，先排查其他原因。
+
+## 导入地址
+
+raw GitHub：
+
+```
+https://raw.githubusercontent.com/LAOFIII/egern-modules/main/bilibili-sparkle-compat/bilibili.sgmodule
+```
+
+jsDelivr：
+
+```
+https://cdn.jsdelivr.net/gh/LAOFIII/egern-modules@main/bilibili-sparkle-compat/bilibili.sgmodule
+```
+
+使用前先在 Egern → 工具 → 模块里停用或删除原来的「哔哩哔哩增强」（上游 master 版），避免两个模块同时生效。MITM 主机与上游一致：`grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, www.bilibili.com, line3-h5-mobile-api.biligame.com`。
+
+## 与上游的差异
+
+- 脚本地址固定到 `28c47d9`；
+- 模块名改为「哔哩哔哩增强（兼容旧版）」，方便与上游区分；
+- 不含上游 2026-12-09 之后的改动：网页脚本优化（`3ab26b4`）、protobuf 脚本体积优化（`5e580b2`）、正则与说明修正（`12eccc4`）、「屏蔽热搜」开关（`ac5cc2a`）、新版 iPad 布局适配（`5fa1f4c`）等；
+- 上游更新后不会自动跟进；等客户端升级到支持 trailer 的版本后，换回上游原版即可。
