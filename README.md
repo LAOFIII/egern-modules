@@ -74,3 +74,22 @@ https://raw.githubusercontent.com/LAOFIII/egern-modules/main/pingme/pingme-auto.
 - 凭据只保存在本机 Egern 存储中，仓库不包含任何账号数据。
 - 脚本中的 `SECRET` 来自原模块，用于计算 `api.pingmeapp.net` 的请求签名。
 - 上游更新后如需同步，可对比 [zhiaon/Modules](https://github.com/zhiaon/Modules/tree/main/surge_scripts) 的 `pingme-*.js`。
+
+---
+
+# blockAds（去 B 站版）
+
+来源：[fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) 的 `Surge/module/blockAds.module`（2026-12-18 版）。只删除了 B 站相关内容，其余应用的规则原样保留。
+
+删除内容：
+
+- `[Rule]`、`[Header Rewrite]`、`[Body Rewrite]`、`[Map Local]`、`[Script]` 中全部“哔哩哔哩”和“哔哩哔哩漫画”条目（含 protobuf 请求/响应脚本）；
+- `[MITM]` 中的 7 个主机名：`grpc.biliapi.net`、`app.bilibili.com`、`api.bilibili.com`、`api.live.bilibili.com`、`line3-h5-mobile-api.biligame.com`、`manga.bilibili.com`、`i*.hdslb.com`。
+
+导入地址：
+
+```
+https://raw.githubusercontent.com/LAOFIII/egern-modules/main/blockAds/blockAds.module
+```
+
+上游更新后需要重新拉取并再次删除 B 站部分。
