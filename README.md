@@ -94,6 +94,10 @@ https://raw.githubusercontent.com/LAOFIII/egern-modules/main/blockAds/blockAds.m
 
 上游更新后需要重新拉取并再次删除 B 站部分。
 
+### 2026-12-25 更新：移除高德 `[URL Rewrite]`
+
+原合集的 `[URL Rewrite]` 有两条高德规则（`m5.amap.com/ws/valueadded/ - reject` 和 `amap-aos-info-nogw.amap.com/ws/aos/alimama/splash_screen_rt - reject`），会和 AmapPure 模块对同一 URL 的 Map Local 抢请求，导致高德开屏广告仍可能出现。已删除这两条 URL Rewrite 及对应注释；高德的 `[Rule]` 广告域名拦截和 `[Map Local]` 保留。高德去广告由 AmapPure 负责。
+
 ---
 
 # 哔哩哔哩增强（Sparkle 兼容旧版）

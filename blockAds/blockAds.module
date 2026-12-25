@@ -4450,11 +4450,6 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 - reject
 # hostname = zone.guiderank-app.com
 ^https?:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/ad\/listLaunchADByCity\.do - reject
 
-# > 高德地图
-# hostname = m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com
-^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ - reject
-^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt - reject
-
 # > 高铁管家
 # hostname = cdn.133.cn, jt.rsscc.com, jp.rsscc.com
 ^https?:\/\/[a-z]*\.rsscc\.com\/[a-z]*\/adver - reject
