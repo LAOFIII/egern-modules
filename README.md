@@ -98,6 +98,15 @@ https://raw.githubusercontent.com/LAOFIII/egern-modules/main/blockAds/blockAds.m
 
 原合集的 `[URL Rewrite]` 有两条高德规则（`m5.amap.com/ws/valueadded/ - reject` 和 `amap-aos-info-nogw.amap.com/ws/aos/alimama/splash_screen_rt - reject`），会和 AmapPure 模块对同一 URL 的 Map Local 抢请求，导致高德开屏广告仍可能出现。已删除这两条 URL Rewrite 及对应注释；高德的 `[Rule]` 广告域名拦截和 `[Map Local]` 保留。高德去广告由 AmapPure 负责。
 
+### 2026-12-25 审计修复
+
+- 修正肯德基 `[URL Rewrite]` 的非法正则：`res\.kfc\.com.\cn` 改为 `res\.kfc\.com\.cn`。
+- 补上脚本引用但 `[MITM]` 缺失的两个主机名：`data-collector.soulapp.cn`（Soul 信息收集替换请求）和 `page-info.zhihu.com`（知乎首页推广脚本的接口之一），并同步注释里的主机名列表。
+- 补全 `#!arguments` 的默认值：原模块只声明了 `12306_enable`，但脚本里引用了贴吧、Spotify、网易云音乐、YouTube 的参数占位符。默认值取自同仓库 Loon 插件的 `[Argument]`。
+- 修正网易云音乐两处参数格式：`/link/home/framework/tab` 与首页推荐脚本需要带 `MY`/`DT`/`FX`、`PRGG`/`PRRK` 等键的 JSON 对象，原模块分别写成了数组和未替换的单花括号占位符。现已改为对象并接入上面的参数默认值。
+
+其余未改动的统计：`[Rule]` 2994 条；`[URL Rewrite]` 517 条；`[Body Rewrite]` 88 条（其中 64 条 jq 全部可编译）；`[Map Local]` 808 条（JSON 返回值全部可解析）；`[Script]` 230 条引用 84 个唯一脚本，实测 URL 全部 HTTP 200 且 JS 语法检查全部通过；`[MITM]` 966 个唯一主机名。
+
 ---
 
 # 哔哩哔哩增强（Sparkle 兼容旧版）
